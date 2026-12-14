@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <title>Ahmad Daffa — Linux, Network &amp; Infrastructure Engineer</title>
+    <meta
+      name="description"
+      content="Ahmad Daffa — self-taught Linux system administrator, network engineer, AI and infrastructure engineer. Homelab-built experience in Proxmox, MikroTik, Tailscale, NFS and local LLM inference."
+    />
+    <meta name="author" content="Ahmad Daffa" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#08090c" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ahmad Daffa — Linux, Network &amp; Infrastructure Engineer" />
+    <meta
+      property="og:description"
+      content="Self-taught Linux system administrator, network engineer, AI and infrastructure engineer."
+    />
+    <meta property="og:image" content="/portrait.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      // Apply stored theme before first paint to avoid a flash.
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          var root = document.documentElement;
+          if (t === 'light') {
+            root.classList.remove('dark');
+          } else {
+            root.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
