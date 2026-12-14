@@ -96,9 +96,10 @@ the CTA hides below `sm` (the language and theme switches stay reachable at ever
 - No skill percentages, no invented metrics, no testimonials, no fabricated client work.
 - Student status is stated plainly (badge in hero), not hidden.
 - Projects section ships empty and says so; it fills in when items are added to `content.ts`.
-- Certificates are deliberately **not** on the page — the Dicoding verification page did not
-  expose the holder name in static HTML, so the claim is unverified. Add them only after a manual
-  check.
+- Certificates are shown as the real document images plus a **verify link** to Dicoding's public
+  page, so a reader can check each one themselves. The three codes were checked with HTTP 200
+  and their course titles match; the holder name is not in the static HTML (the page renders it
+  client-side), so the card does not claim more than the link can prove.
 
 ## 10. Performance
 

@@ -14,9 +14,25 @@ export interface ProjectItem {
   href?: string;
 }
 
+export interface CertItem {
+  title: string;
+  issuer: string;
+  issued: string;
+  validUntil: string;
+  code: string;
+  image: string;
+}
+
 export interface Dict {
   meta: { title: string; description: string };
-  nav: { about: string; expertise: string; homelab: string; contact: string; cta: string };
+  nav: {
+    about: string;
+    expertise: string;
+    homelab: string;
+    certificates: string;
+    contact: string;
+    cta: string;
+  };
   hero: {
     status: string;
     headline: string;
@@ -49,6 +65,17 @@ export interface Dict {
     nodes: { name: string; detail: string }[];
     legend: string;
   };
+  certificates: {
+    label: string;
+    heading: string;
+    sub: string;
+    verify: string;
+    issued: string;
+    validUntil: string;
+    close: string;
+    open: string;
+    items: CertItem[];
+  };
   projects: { label: string; heading: string; sub: string; items: ProjectItem[] };
   contact: {
     label: string;
@@ -79,7 +106,14 @@ const en: Dict = {
     description:
       'Self-taught Linux system administrator, network engineer, AI and infrastructure engineer. Homelab-built experience across Proxmox, MikroTik, Tailscale, NFS and local LLM inference.',
   },
-  nav: { about: 'about', expertise: 'expertise', homelab: 'homelab', contact: 'contact', cta: 'Get in touch' },
+  nav: {
+    about: 'about',
+    expertise: 'expertise',
+    homelab: 'homelab',
+    certificates: 'certs',
+    contact: 'contact',
+    cta: 'Get in touch',
+  },
   hero: {
     status: 'Vocational high school student · TKJ',
     headline: 'Infrastructure that stays up, stays quiet, stays yours',
@@ -161,6 +195,42 @@ const en: Dict = {
     ],
     legend: 'Solid = physical link · dashed = virtual or overlay',
   },
+  certificates: {
+    label: 'Certificates',
+    heading: 'Verified coursework',
+    sub: 'Each certificate links to Dicoding\u2019s public verification page. Click one to read it full size.',
+    verify: 'Verify',
+    issued: 'Issued',
+    validUntil: 'Valid until',
+    close: 'Close',
+    open: 'Open certificate',
+    items: [
+      {
+        title: 'Belajar Dasar Cloud dan Gen AI di AWS',
+        issuer: 'Dicoding Indonesia',
+        issued: '27 Oct 2026',
+        validUntil: '27 Oct 2029',
+        code: 'ERZR7YERNZYV',
+        image: '/certs/aws-cloud.webp',
+      },
+      {
+        title: 'Belajar Dasar Manajemen Proyek',
+        issuer: 'Dicoding Indonesia',
+        issued: '29 Mar 2026',
+        validUntil: '29 Mar 2029',
+        code: 'ERZRLKVVQZYV',
+        image: '/certs/project-management.webp',
+      },
+      {
+        title: 'Spec-Driven Development dengan Kiro',
+        issuer: 'Dicoding Indonesia',
+        issued: '25 Jun 2026',
+        validUntil: '25 Jun 2029',
+        code: '1RXYD2LV3XVM',
+        image: '/certs/spec-driven-dev.webp',
+      },
+    ],
+  },
   projects: {
     label: 'Work',
     heading: 'Selected work',
@@ -196,7 +266,14 @@ const id: Dict = {
     description:
       'Linux system administrator, network engineer, AI engineer, dan infrastructure engineer otodidak. Pengalaman nyata dari homelab: Proxmox, MikroTik, Tailscale, NFS, dan inferensi LLM lokal.',
   },
-  nav: { about: 'tentang', expertise: 'keahlian', homelab: 'homelab', contact: 'kontak', cta: 'Hubungi saya' },
+  nav: {
+    about: 'tentang',
+    expertise: 'keahlian',
+    homelab: 'homelab',
+    certificates: 'sertifikat',
+    contact: 'kontak',
+    cta: 'Hubungi saya',
+  },
   hero: {
     status: 'Siswa SMK · TKJ',
     headline: 'Infrastruktur yang tetap hidup, tetap tenang, tetap milikmu',
@@ -277,6 +354,42 @@ const id: Dict = {
       { name: 'Tailscale', detail: 'Subnet router · WireGuard' },
     ],
     legend: 'Garis penuh = tautan fisik · putus-putus = virtual atau overlay',
+  },
+  certificates: {
+    label: 'Sertifikat',
+    heading: 'Kursus yang terverifikasi',
+    sub: 'Tiap sertifikat tertaut ke halaman verifikasi publik Dicoding. Klik untuk melihat ukuran penuh.',
+    verify: 'Verifikasi',
+    issued: 'Terbit',
+    validUntil: 'Berlaku hingga',
+    close: 'Tutup',
+    open: 'Buka sertifikat',
+    items: [
+      {
+        title: 'Belajar Dasar Cloud dan Gen AI di AWS',
+        issuer: 'Dicoding Indonesia',
+        issued: '27 Okt 2026',
+        validUntil: '27 Okt 2029',
+        code: 'ERZR7YERNZYV',
+        image: '/certs/aws-cloud.webp',
+      },
+      {
+        title: 'Belajar Dasar Manajemen Proyek',
+        issuer: 'Dicoding Indonesia',
+        issued: '29 Mar 2026',
+        validUntil: '29 Mar 2029',
+        code: 'ERZRLKVVQZYV',
+        image: '/certs/project-management.webp',
+      },
+      {
+        title: 'Spec-Driven Development dengan Kiro',
+        issuer: 'Dicoding Indonesia',
+        issued: '25 Jun 2026',
+        validUntil: '25 Jun 2029',
+        code: '1RXYD2LV3XVM',
+        image: '/certs/spec-driven-dev.webp',
+      },
+    ],
   },
   projects: {
     label: 'Karya',

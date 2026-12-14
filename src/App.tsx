@@ -4,6 +4,7 @@ import Hero from './sections/Hero';
 import About from './sections/About';
 import Expertise from './sections/Expertise';
 import Homelab from './sections/Homelab';
+import Certificates from './sections/Certificates';
 import Contact from './sections/Contact';
 import Footer from './sections/Footer';
 
@@ -22,6 +23,7 @@ export default function App() {
         <About />
         <Expertise />
         <Homelab />
+        <Certificates />
         <Contact />
       </main>
       <Footer />

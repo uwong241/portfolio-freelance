@@ -35,6 +35,9 @@ export function Nav() {
           <a href="#homelab" onClick={go('homelab')} className="transition-colors hover:text-ink">
             {t.nav.homelab}
           </a>
+          <a href="#certificates" onClick={go('certificates')} className="transition-colors hover:text-ink">
+            {t.nav.certificates}
+          </a>
           <a href="#contact" onClick={go('contact')} className="transition-colors hover:text-ink">
             {t.nav.contact}
           </a>

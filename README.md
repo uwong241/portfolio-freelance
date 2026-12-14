@@ -15,6 +15,8 @@ static site on Cloudflare Pages from GitHub (`uwong241/portfolio-freelance`).
   Ported from the CSS pattern on `alfari.my.id`.
 - **Homelab topology** — hand-written inline SVG schematic (physical links solid, virtual /
   overlay dashed).
+- **Certificates** — the three Dicoding certificates as real document images with a lightbox
+  (Esc to close) and a per-card verification link to `dicoding.com/certificates/<code>`.
 - **Contact form** — Web3Forms, client-side only. Needs `VITE_WEB3FORMS_KEY` (see below).
 - **A11y** — skip link, semantic landmarks, visible focus rings, `prefers-reduced-motion`
   honoured, 44 px touch targets, no horizontal overflow at 390 / 768 / 1440.
@@ -69,11 +71,13 @@ src/
     About.tsx       narrative + portrait with hover-reveal layer
     Expertise.tsx   5 capability cards (no fake skill bars)
     Homelab.tsx     inline SVG topology
+    Certificates.tsx  gallery + lightbox
     Contact.tsx     Web3Forms form + states
     Footer.tsx
 public/
   portrait.png      cutout portrait (transparent, 547×1098)
   sensei.png        character layer (transparent, 1068×1100)
+  certs/            three certificate images, WebP 1400×990 (~70 KB each)
 ```
 
 ## Editing content
