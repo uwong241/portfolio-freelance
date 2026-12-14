@@ -62,8 +62,12 @@ export interface Dict {
     label: string;
     heading: string;
     sub: string;
-    nodes: { name: string; detail: string }[];
     legend: string;
+    exposure: string;
+    exposureNote: string;
+    outside: string;
+    services: string;
+    vrrpNote: string;
   };
   certificates: {
     label: string;
@@ -183,17 +187,14 @@ const en: Dict = {
   homelab: {
     label: 'Homelab',
     heading: 'The lab this is all tested on',
-    sub: 'Physical and virtual topology — routing layers, storage, and the overlay that reaches it from outside.',
-    nodes: [
-      { name: 'Upstream', detail: 'ISP router · NAT' },
-      { name: 'MikroTik CHR', detail: 'Core router · DHCP · firewall' },
-      { name: 'Proxmox node A', detail: 'KVM + LXC · Corosync' },
-      { name: 'Proxmox node B', detail: 'KVM + LXC · witness' },
-      { name: 'OpenMediaVault', detail: 'NFS export · automount' },
-      { name: 'Armbian STB', detail: 'Low-power services' },
-      { name: 'Tailscale', detail: 'Subnet router · WireGuard' },
-    ],
-    legend: 'Solid = physical link · dashed = virtual or overlay',
+    sub: 'The current topology: a VRRP pair behind the ONT, eight VLANs hanging off the gatekeeper, and a WireGuard tunnel out to a VPS for public exposure.',
+    legend: 'Solid = physical or routed link · dashed = VRRP / healthcheck or overlay',
+    exposure: 'Public exposure path',
+    exposureNote:
+      'Inbound traffic never touches the house directly: Cloudflare DNS points at the VPS, nginx proxy manager terminates TLS there, and WireGuard carries it back to the gatekeeper.',
+    outside: 'Outside the local-network frame',
+    services: 'services',
+    vrrpNote: 'VRRP keepalive between the pair, with healthcheck on the gatekeeper',
   },
   certificates: {
     label: 'Certificates',
@@ -343,17 +344,14 @@ const id: Dict = {
   homelab: {
     label: 'Homelab',
     heading: 'Lab tempat semua ini diuji',
-    sub: 'Topologi fisik dan virtual — lapisan routing, storage, dan overlay yang menjangkaunya dari luar.',
-    nodes: [
-      { name: 'Upstream', detail: 'Router ISP · NAT' },
-      { name: 'MikroTik CHR', detail: 'Core router · DHCP · firewall' },
-      { name: 'Proxmox node A', detail: 'KVM + LXC · Corosync' },
-      { name: 'Proxmox node B', detail: 'KVM + LXC · witness' },
-      { name: 'OpenMediaVault', detail: 'NFS export · automount' },
-      { name: 'Armbian STB', detail: 'Layanan hemat daya' },
-      { name: 'Tailscale', detail: 'Subnet router · WireGuard' },
-    ],
-    legend: 'Garis penuh = tautan fisik · putus-putus = virtual atau overlay',
+    sub: 'Topologi saat ini: sepasang router VRRP di belakang ONT, delapan VLAN di bawah gatekeeper, dan tunnel WireGuard ke VPS untuk eksposur publik.',
+    legend: 'Garis penuh = tautan fisik atau routed · putus-putus = VRRP / healthcheck atau overlay',
+    exposure: 'Jalur eksposur publik',
+    exposureNote:
+      'Traffic masuk tidak pernah langsung ke rumah: Cloudflare DNS menunjuk ke VPS, nginx proxy manager menutup TLS di sana, lalu WireGuard membawanya kembali ke gatekeeper.',
+    outside: 'Di luar kotak local network',
+    services: 'service',
+    vrrpNote: 'VRRP keepalive antar pasangan, dengan healthcheck di gatekeeper',
   },
   certificates: {
     label: 'Sertifikat',
