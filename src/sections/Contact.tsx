@@ -1,8 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { useI18n } from '../i18n';
 import { Reveal } from '../Reveal';
-
-const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY ?? '';
+import { WEB3FORMS_KEY } from '../config';
 
 export function Contact() {
   const { t } = useI18n();

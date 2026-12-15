@@ -31,15 +31,19 @@ npm run preview
 
 ## Contact form (Web3Forms)
 
-1. Get an access key at https://web3forms.com (email only, free).
-2. Create `.env` from `.env.example`:
+The access key is a **public client-side key** — it is sent from the browser and visible in the
+network tab either way. `src/config.ts` reads `VITE_WEB3FORMS_KEY` from the build environment and
+falls back to the committed key, so the form works without any extra setup.
 
-   ```
-   VITE_WEB3FORMS_KEY=your-key-here
-   ```
+To use your own key (or rotate it):
 
-3. For Cloudflare Pages, add the same variable under **Settings → Environment variables** and
-   rebuild. Without a key the form shows an error instead of pretending to succeed.
+1. Get a key at https://web3forms.com (email only, free).
+2. Locally: copy `.env.example` to `.env` and fill `VITE_WEB3FORMS_KEY=…`.
+3. On Cloudflare Pages: **Settings → Variables and secrets → Add**,
+   name `VITE_WEB3FORMS_KEY`, type *Secret* or *Plaintext*, environment *Production* (and
+   *Preview* if you use it) — then **retry/redeploy**. Variables only apply to new builds.
+
+If no key is present at all, the form says so explicitly instead of pretending to succeed.
 
 > Web3Forms rejects server-side `curl` tests — verify the form in a real browser.
 
