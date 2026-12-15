@@ -133,7 +133,7 @@ const en: Dict = {
     portraitCaption: 'Ahmad Daffa',
     facts: [
       { k: 'Based in', v: 'Indonesia' },
-      { k: 'Learning since', v: 'Grade 9, junior high' },
+      { k: 'Education', v: 'Vocational school · TKJ' },
       { k: 'Environment', v: 'Self-hosted homelab' },
       { k: 'Focus', v: 'Linux · network · infra · AI' },
     ],
@@ -277,7 +277,7 @@ const id: Dict = {
     portraitCaption: 'Ahmad Daffa',
     facts: [
       { k: 'Lokasi', v: 'Indonesia' },
-      { k: 'Belajar sejak', v: 'Kelas 9 SMP' },
+      { k: 'Pendidikan', v: 'SMK · TKJ' },
       { k: 'Lingkungan', v: 'Homelab mandiri' },
       { k: 'Fokus', v: 'Linux · jaringan · infra · AI' },
     ],
