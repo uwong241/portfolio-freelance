@@ -88,7 +88,7 @@ the CTA hides below `sm` (the language and theme switches stay reachable at ever
 - Skip link to `#about`.
 - `aria-pressed` on language segments, `aria-label` on the theme button, `aria-live` on the
   typewriter line, `aria-hidden` on the character layer and decorative SVG.
-- SVG topology has `role="img"` and an `aria-label`.
+
 - Contrast: ink and muted both clear 4.5:1 on their backgrounds in both themes.
 
 ## 9. Content rules

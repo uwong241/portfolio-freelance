@@ -18,30 +18,34 @@ export function Contact() {
     setError('');
 
     if (!WEB3FORMS_KEY) {
-      setError(c.error);
+      setError(c.notConfigured);
       setState('idle');
       return;
     }
 
     try {
+      // FormData keeps this a "simple" request: no CORS preflight, which
+      // Web3Forms does not answer for JSON posts.
+      const fd = new FormData();
+      fd.append('access_key', WEB3FORMS_KEY);
+      fd.append('name', form.name);
+      fd.append('email', form.email);
+      fd.append('message', form.message);
+      fd.append('from_name', 'Portfolio contact form');
+      fd.append('subject', `New message from ${form.name} via portfolio`);
+      fd.append('botcheck', '');
+
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_KEY,
-          name: form.name,
-          email: form.email,
-          message: form.message,
-          from_name: 'Portfolio contact form',
-          subject: `New message from ${form.name} via portfolio`,
-        }),
+        headers: { Accept: 'application/json' },
+        body: fd,
       });
       const data = await res.json();
       if (data.success) {
         setState('sent');
         setForm({ name: '', email: '', message: '' });
       } else {
-        setError(data.message || c.error);
+        setError(data.message ? `${c.error} (${data.message})` : c.error);
         setState('idle');
       }
     } catch {

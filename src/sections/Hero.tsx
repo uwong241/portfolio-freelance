@@ -79,7 +79,7 @@ export function Hero() {
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <button
               type="button"
-              onClick={go('homelab')}
+              onClick={go('certificates')}
               className="rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-accent-ink transition-transform hover:scale-[1.02] active:scale-[0.98]"
             >
               {t.hero.primaryCta} →

@@ -13,8 +13,6 @@ static site on Cloudflare Pages from GitHub (`uwong241/portfolio-freelance`).
 - **Hover-reveal character layer** — the portrait in About has a second layer (Sensei, Blue
   Archive) masked to a 115 px circle that follows the pointer, plus an idle blink every 7 s.
   Ported from the CSS pattern on `alfari.my.id`.
-- **Homelab topology** — hand-written inline SVG schematic (physical links solid, virtual /
-  overlay dashed).
 - **Certificates** — the three Dicoding certificates as real document images with a lightbox
   (Esc to close) and a per-card verification link to `dicoding.com/certificates/<code>`.
 - **Contact form** — Web3Forms, client-side only. Needs `VITE_WEB3FORMS_KEY` (see below).
@@ -70,7 +68,6 @@ src/
     Hero.tsx        name, tagline, role typewriter, CTAs, GitHub
     About.tsx       narrative + portrait with hover-reveal layer
     Expertise.tsx   5 capability cards (no fake skill bars)
-    Homelab.tsx     inline SVG topology
     Certificates.tsx  gallery + lightbox
     Contact.tsx     Web3Forms form + states
     Footer.tsx

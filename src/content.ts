@@ -28,7 +28,6 @@ export interface Dict {
   nav: {
     about: string;
     expertise: string;
-    homelab: string;
     certificates: string;
     contact: string;
     cta: string;
@@ -57,17 +56,6 @@ export interface Dict {
     heading: string;
     sub: string;
     items: { title: string; body: string; stack: string[] }[];
-  };
-  homelab: {
-    label: string;
-    heading: string;
-    sub: string;
-    legend: string;
-    exposure: string;
-    exposureNote: string;
-    outside: string;
-    services: string;
-    vrrpNote: string;
   };
   certificates: {
     label: string;
@@ -100,6 +88,7 @@ export interface Dict {
     networkError: string;
     direct: string;
     privacy: string;
+    notConfigured: string;
   };
   footer: { built: string; rights: string; top: string };
 }
@@ -113,7 +102,6 @@ const en: Dict = {
   nav: {
     about: 'about',
     expertise: 'expertise',
-    homelab: 'homelab',
     certificates: 'certs',
     contact: 'contact',
     cta: 'Get in touch',
@@ -129,7 +117,7 @@ const en: Dict = {
       'Software Development',
     ],
     bio: 'I build and break my own infrastructure to learn how it holds together — Linux, routing, virtualization, storage, and local AI, all running on hardware I put back to work.',
-    primaryCta: 'See the homelab',
+    primaryCta: 'See the certificates',
     secondaryCta: 'Start a conversation',
     scroll: 'scroll',
   },
@@ -183,18 +171,6 @@ const en: Dict = {
         stack: ['Python', 'Bash', 'Git', 'TypeScript', 'React'],
       },
     ],
-  },
-  homelab: {
-    label: 'Homelab',
-    heading: 'The lab this is all tested on',
-    sub: 'The current topology: a VRRP pair behind the ONT, eight VLANs hanging off the gatekeeper, and a WireGuard tunnel out to a VPS for public exposure.',
-    legend: 'Solid = physical or routed link · dashed = VRRP / healthcheck or overlay',
-    exposure: 'Public exposure path',
-    exposureNote:
-      'Inbound traffic never touches the house directly: Cloudflare DNS points at the VPS, nginx proxy manager terminates TLS there, and WireGuard carries it back to the gatekeeper.',
-    outside: 'Outside the local-network frame',
-    services: 'services',
-    vrrpNote: 'VRRP keepalive between the pair, with healthcheck on the gatekeeper',
   },
   certificates: {
     label: 'Certificates',
@@ -257,6 +233,7 @@ const en: Dict = {
     networkError: 'Network error. Please try again later.',
     direct: 'Prefer GitHub?',
     privacy: 'Sent via Web3Forms — nothing is stored on this site.',
+    notConfigured: 'Form is not configured yet: VITE_WEB3FORMS_KEY is missing from the build.',
   },
   footer: { built: 'Built with React, Vite and Tailwind', rights: 'All rights reserved', top: 'Back to top' },
 };
@@ -270,7 +247,6 @@ const id: Dict = {
   nav: {
     about: 'tentang',
     expertise: 'keahlian',
-    homelab: 'homelab',
     certificates: 'sertifikat',
     contact: 'kontak',
     cta: 'Hubungi saya',
@@ -286,7 +262,7 @@ const id: Dict = {
       'Software Development',
     ],
     bio: 'Saya membangun dan sengaja merusak infrastruktur sendiri untuk paham cara kerjanya — Linux, routing, virtualisasi, storage, dan AI lokal, semuanya jalan di perangkat yang saya hidupkan lagi.',
-    primaryCta: 'Lihat homelab',
+    primaryCta: 'Lihat sertifikat',
     secondaryCta: 'Mulai diskusi',
     scroll: 'gulir',
   },
@@ -340,18 +316,6 @@ const id: Dict = {
         stack: ['Python', 'Bash', 'Git', 'TypeScript', 'React'],
       },
     ],
-  },
-  homelab: {
-    label: 'Homelab',
-    heading: 'Lab tempat semua ini diuji',
-    sub: 'Topologi saat ini: sepasang router VRRP di belakang ONT, delapan VLAN di bawah gatekeeper, dan tunnel WireGuard ke VPS untuk eksposur publik.',
-    legend: 'Garis penuh = tautan fisik atau routed · putus-putus = VRRP / healthcheck atau overlay',
-    exposure: 'Jalur eksposur publik',
-    exposureNote:
-      'Traffic masuk tidak pernah langsung ke rumah: Cloudflare DNS menunjuk ke VPS, nginx proxy manager menutup TLS di sana, lalu WireGuard membawanya kembali ke gatekeeper.',
-    outside: 'Di luar kotak local network',
-    services: 'service',
-    vrrpNote: 'VRRP keepalive antar pasangan, dengan healthcheck di gatekeeper',
   },
   certificates: {
     label: 'Sertifikat',
@@ -414,6 +378,7 @@ const id: Dict = {
     networkError: 'Gangguan jaringan. Coba beberapa saat lagi.',
     direct: 'Lebih suka lewat GitHub?',
     privacy: 'Dikirim lewat Web3Forms — tidak ada data yang disimpan di situs ini.',
+    notConfigured: 'Form belum dikonfigurasi: VITE_WEB3FORMS_KEY belum ada di build ini.',
   },
   footer: { built: 'Dibangun dengan React, Vite, dan Tailwind', rights: 'Hak cipta dilindungi', top: 'Kembali ke atas' },
 };
