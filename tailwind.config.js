@@ -28,15 +28,6 @@ export default {
           '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(-6px)' },
         },
-        'spider-idle': {
-          '0%, 38%, 100%': { opacity: '0' },
-          '8%, 22%': { opacity: '0.92' },
-        },
-        'spider-mobile': {
-          '0%, 45%, 100%': { opacity: '0' },
-          '50%': { opacity: '0.25' },
-          '55%, 88%': { opacity: '0.9' },
-        },
         drift: {
           '0%': { transform: 'translate3d(0,0,0)' },
           '100%': { transform: 'translate3d(-40px, -30px, 0)' },
@@ -45,8 +36,6 @@ export default {
       animation: {
         blink: 'blink 1.1s step-end infinite',
         floaty: 'floaty 6s ease-in-out infinite',
-        'spider-idle': 'spider-idle 7s ease-in-out infinite',
-        'spider-mobile': 'spider-mobile 6s ease-in-out infinite',
       },
     },
   },

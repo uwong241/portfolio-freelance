@@ -10,14 +10,13 @@ static site on Cloudflare Pages from GitHub (`uwong241/portfolio-freelance`).
   `src/content.ts`.
 - **Dual theme** — dark (default) / light, persisted, applied before first paint by an inline
   script in `index.html` so there is no flash.
-- **Hover-reveal character layer** — the portrait in About has a second layer (a full-body anime
-  character) masked to a 90 px circle that follows the pointer, plus an idle blink every 7 s.
-  Ported from the CSS pattern on `alfari.my.id`.
 - **Certificates** — the three Dicoding certificates as real document images with a lightbox
   (Esc to close) and a per-card verification link to `dicoding.com/certificates/<code>`.
 - **Contact form** — Web3Forms, client-side only. Needs `VITE_WEB3FORMS_KEY` (see below).
 - **A11y** — skip link, semantic landmarks, visible focus rings, `prefers-reduced-motion`
   honoured, 44 px touch targets, no horizontal overflow at 390 / 768 / 1440.
+- **No third-party artwork** — the only images are the owner's own portrait and the Dicoding
+  certificate scans.
 - **No fabricated credentials** — no skill percentages, no invented metrics, no testimonials.
 
 ## Run locally
@@ -77,7 +76,6 @@ src/
     Footer.tsx
 public/
   portrait.png      cutout portrait (transparent, 547×1098)
-  character.png     character layer, registered to the portrait canvas (547×1098, transparent)
   certs/            three certificate images, WebP 1400×990 (~70 KB each)
 ```
 
@@ -89,6 +87,4 @@ exist.
 
 ## Credits
 
-- Character art: a full-body anime schoolboy illustration supplied by the site owner (not
-  fanart sourced by the build). Used with the owner's permission as a decorative hover layer.
 - Portrait: processed from the owner's own photo (background removed, colour decontaminated).

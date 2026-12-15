@@ -135,53 +135,6 @@
     -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
   }
 
-  /* hover-reveal character layer: masked to a circle that follows the pointer */
-  .character-layer {
-    position: absolute;
-    inset: 0;
-    background-repeat: no-repeat;
-    /* the PNG is registered to the portrait canvas (same 547x1098 frame), so it
-       must use the SAME geometry as the photo <img> (object-cover object-top).
-       `100% 100%` stretched the 0.498 aspect image into the 0.75 card -> squished. */
-    background-position: top center;
-    background-size: cover;
-    opacity: 0;
-    pointer-events: none;
-    z-index: 2;
-    filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.55));
-    transition: opacity 0.18s ease;
-    /* 120px: the smallest radius that contains the whole anime head (hair top
-       to chin) at the current scale (4.27x eye+chin matched on the 547x1098 canvas) */
-    -webkit-mask-image: radial-gradient(circle 120px at var(--mx, 50%) var(--my, 50%), #000 0%, #000 62%, transparent 100%);
-    mask-image: radial-gradient(circle 120px at var(--mx, 50%) var(--my, 50%), #000 0%, #000 62%, transparent 100%);
-  }
-
-  .portrait-stage[data-character='true'] .character-layer {
-    opacity: 0.95;
-  }
-
-  /* idle blink — a small corner reveal that flashes on its own every 7s */
-  .portrait-stage[data-idle='true'] .character-layer {
-    -webkit-mask-image: radial-gradient(circle 108px at 50% 29%, #000 0%, #000 60%, transparent 100%);
-    mask-image: radial-gradient(circle 108px at 50% 29%, #000 0%, #000 60%, transparent 100%);
-    animation: spider-idle 7s ease-in-out infinite;
-  }
-
-  @keyframes spider-idle {
-    0%, 42%, 100% { opacity: 0; }
-    9%, 24% { opacity: 0.7; }
-  }
-
-  @media (max-width: 767px) {
-    .portrait-stage[data-idle='true'] .character-layer {
-      animation: spider-mobile 6s ease-in-out infinite;
-    }
-    @keyframes spider-mobile {
-      0%, 45%, 100% { opacity: 0; }
-      50% { opacity: 0.22; }
-      55%, 88% { opacity: 0.78; }
-    }
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

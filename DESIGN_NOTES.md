@@ -2,15 +2,15 @@
 
 ## 1. Direction
 
-Silver-leaning-white on gunmetal. The brief asked for a silver accent that tends toward white,
-dual-mode, and a character reveal borrowed from `alfari.my.id` — using a full-body anime
-character image supplied by the owner, not Spider-Man.
+Silver-leaning-white on gunmetal. The brief asked for a silver accent that tends toward white
+and dual-mode. A hover-reveal anime character layer was built and then removed: it read as noise
+on top of the photo and carried a copyright risk, so the portrait is now a single clean image.
 
 Two references, split by job:
 
 | Source | What was taken |
 |---|---|
-| `alfari.my.id` | hover-reveal character layer (mask circle + idle blink), terminal-flavoured nav, card lift |
+| `alfari.my.id` | terminal-flavoured nav, card lift, section rhythm |
 | `profile.sainzcloud.my.id` | pure monochrome, Space Grotesk display, mono metadata (`</>`, `sudo`, `10101`) |
 
 Rejected: starfield particles (noise, not identity), Spotify embed (nothing to embed), comment
@@ -60,13 +60,11 @@ with `0.14em` tracking. No trailing periods on headings. Paragraph width capped 
 |---|---|---|
 | Section reveal (fade + 24px rise) | 500ms | IntersectionObserver, bidirectional |
 | Card lift | 250ms `cubic-bezier(.16,1,.3,1)` | hover |
-| Character reveal | 180ms opacity | hover, mask circle 90px at `--mx/--my` |
-| Idle character blink | 7s loop (6s mobile) | in view, no hover |
 | Typewriter | 55ms/char, 28ms delete, 1.6s hold | always |
 | Sheen on name | 9s linear | always |
 
 `prefers-reduced-motion: reduce` collapses every animation and transition to ~0ms and removes the
-character layer entirely (it is decorative, not content).
+decorative motion; the portrait itself is static content.
 
 ## 6. Components
 
@@ -87,7 +85,7 @@ the CTA hides below `sm` (the language and theme switches stay reachable at ever
 - One `<h1>` (the name). Sections use `<h2>`, cards `<h3>`.
 - Skip link to `#about`.
 - `aria-pressed` on language segments, `aria-label` on the theme button, `aria-live` on the
-  typewriter line, `aria-hidden` on the character layer and decorative SVG.
+  typewriter line, `aria-hidden` on decorative SVG.
 
 - Contrast: ink and muted both clear 4.5:1 on their backgrounds in both themes.
 
@@ -104,15 +102,10 @@ the CTA hides below `sm` (the language and theme switches stay reachable at ever
 ## 10. Performance
 
 - Single JS bundle (~77 KB gzip), one CSS file (~5 KB gzip), no animation library.
-- Portrait and character are PNG with alpha (WebP would be smaller; kept PNG for edge fidelity
-  on the cutout). Both `loading="lazy"`; dimensions set to avoid layout shift.
+- Portrait is a PNG with alpha (WebP would be smaller; kept PNG for edge fidelity on the
+  cutout). `loading="lazy"`; dimensions set to avoid layout shift.
 - Fonts via Google Fonts with `display=swap` and `preconnect`.
 
 ## 11. Known trade-offs
 
 - The portrait source was 339×736, upscaled 3×. Soft at full size; acceptable in the 300px card.
-- The character PNG is registered to the same 547×1098 canvas as the portrait and scaled so the
-  anime head matches the photo's head width (measured, ×1.25), nudged up 14 card px to hide the
-  real hairline.
-- Idle blink uses an 84px mask at 50%/30% (the face), so the reveal lands on the face rather than
-  a corner.

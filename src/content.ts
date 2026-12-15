@@ -48,7 +48,6 @@ export interface Dict {
     quote: string;
     portraitAlt: string;
     portraitCaption: string;
-    portraitHint: string;
     facts: { k: string; v: string }[];
   };
   expertise: {
@@ -132,7 +131,6 @@ const en: Dict = {
       'Good infrastructure is not about how much compute it can carry. It is about how secure and how efficient it stays while carrying it.',
     portraitAlt: 'Portrait of Ahmad Daffa',
     portraitCaption: 'Ahmad Daffa',
-    portraitHint: 'move the cursor over the portrait',
     facts: [
       { k: 'Based in', v: 'Indonesia' },
       { k: 'Learning since', v: 'Grade 9, junior high' },
@@ -277,7 +275,6 @@ const id: Dict = {
       'Infrastruktur yang baik bukan soal seberapa banyak beban komputasi yang ditampung, tapi seberapa aman dan efisien ia tetap berjalan saat menampungnya.',
     portraitAlt: 'Foto Ahmad Daffa',
     portraitCaption: 'Ahmad Daffa',
-    portraitHint: 'arahkan kursor ke foto',
     facts: [
       { k: 'Lokasi', v: 'Indonesia' },
       { k: 'Belajar sejak', v: 'Kelas 9 SMP' },
