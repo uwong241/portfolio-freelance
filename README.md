@@ -10,8 +10,8 @@ static site on Cloudflare Pages from GitHub (`uwong241/portfolio-freelance`).
   `src/content.ts`.
 - **Dual theme** — dark (default) / light, persisted, applied before first paint by an inline
   script in `index.html` so there is no flash.
-- **Hover-reveal character layer** — the portrait in About has a second layer (Sensei, Blue
-  Archive) masked to a 115 px circle that follows the pointer, plus an idle blink every 7 s.
+- **Hover-reveal character layer** — the portrait in About has a second layer (a full-body anime
+  character) masked to a 90 px circle that follows the pointer, plus an idle blink every 7 s.
   Ported from the CSS pattern on `alfari.my.id`.
 - **Certificates** — the three Dicoding certificates as real document images with a lightbox
   (Esc to close) and a per-card verification link to `dicoding.com/certificates/<code>`.
@@ -77,7 +77,7 @@ src/
     Footer.tsx
 public/
   portrait.png      cutout portrait (transparent, 547×1098)
-  sensei.png        character layer (transparent, 1068×1100)
+  character.png     character layer, registered to the portrait canvas (547×1098, transparent)
   certs/            three certificate images, WebP 1400×990 (~70 KB each)
 ```
 
@@ -89,7 +89,6 @@ exist.
 
 ## Credits
 
-- Character art: Sensei, Blue Archive — fanart from Safebooru (post 4192257). Personal,
-  non-commercial use; credit the artist if the piece is reused publicly. Replace with original
-  art before taking paid work, or keep it clearly as a fan tribute.
+- Character art: a full-body anime schoolboy illustration supplied by the site owner (not
+  fanart sourced by the build). Used with the owner's permission as a decorative hover layer.
 - Portrait: processed from the owner's own photo (background removed, colour decontaminated).

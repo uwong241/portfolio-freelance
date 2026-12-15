@@ -136,29 +136,33 @@
   }
 
   /* hover-reveal character layer: masked to a circle that follows the pointer */
-  .sensei-layer {
+  .character-layer {
     position: absolute;
     inset: 0;
     background-repeat: no-repeat;
-    background-position: bottom right;
-    background-size: 86% auto;
+    /* the PNG is already registered to the portrait canvas (same 547x1098
+       frame), so it fills the card 1:1 with no extra scaling */
+    background-position: top center;
+    background-size: 100% 100%;
     opacity: 0;
     pointer-events: none;
     z-index: 2;
     filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.55));
     transition: opacity 0.18s ease;
-    -webkit-mask-image: radial-gradient(circle 115px at var(--mx, 50%) var(--my, 50%), #000 0%, #000 58%, transparent 100%);
-    mask-image: radial-gradient(circle 115px at var(--mx, 50%) var(--my, 50%), #000 0%, #000 58%, transparent 100%);
+    /* 90px: the smallest radius that still contains the whole anime face
+       (measured on the 300x400 card; 115px spilled into neck and shoulders) */
+    -webkit-mask-image: radial-gradient(circle 90px at var(--mx, 50%) var(--my, 50%), #000 0%, #000 60%, transparent 100%);
+    mask-image: radial-gradient(circle 90px at var(--mx, 50%) var(--my, 50%), #000 0%, #000 60%, transparent 100%);
   }
 
-  .portrait-stage[data-sensei='true'] .sensei-layer {
+  .portrait-stage[data-character='true'] .character-layer {
     opacity: 0.95;
   }
 
   /* idle blink — a small corner reveal that flashes on its own every 7s */
-  .portrait-stage[data-idle='true'] .sensei-layer {
-    -webkit-mask-image: radial-gradient(circle 105px at 74% 76%, #000 0%, #000 55%, transparent 100%);
-    mask-image: radial-gradient(circle 105px at 74% 76%, #000 0%, #000 55%, transparent 100%);
+  .portrait-stage[data-idle='true'] .character-layer {
+    -webkit-mask-image: radial-gradient(circle 84px at 50% 30%, #000 0%, #000 58%, transparent 100%);
+    mask-image: radial-gradient(circle 84px at 50% 30%, #000 0%, #000 58%, transparent 100%);
     animation: spider-idle 7s ease-in-out infinite;
   }
 
@@ -168,7 +172,7 @@
   }
 
   @media (max-width: 767px) {
-    .portrait-stage[data-idle='true'] .sensei-layer {
+    .portrait-stage[data-idle='true'] .character-layer {
       animation: spider-mobile 6s ease-in-out infinite;
     }
     @keyframes spider-mobile {

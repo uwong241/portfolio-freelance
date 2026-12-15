@@ -60,7 +60,7 @@ export function About() {
             <div
               ref={stageRef}
               className="portrait-stage relative mx-auto aspect-[3/4] w-full max-w-[300px] overflow-hidden rounded-2xl border border-line bg-surface"
-              data-sensei={hovering && !reduced ? 'true' : 'false'}
+              data-character={hovering && !reduced ? 'true' : 'false'}
               data-idle={!hovering && inView && !reduced ? 'true' : 'false'}
               onMouseMove={move}
               onMouseEnter={() => setHovering(true)}
@@ -77,8 +77,8 @@ export function About() {
 
               {/* character layer — same canvas as the photo, bottom aligned */}
               <div
-                className="sensei-layer"
-                style={{ backgroundImage: "url('/sensei.png')" }}
+                className="character-layer"
+                style={{ backgroundImage: "url('/character.png')" }}
                 aria-hidden="true"
               />
 

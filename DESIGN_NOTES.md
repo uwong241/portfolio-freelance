@@ -3,8 +3,8 @@
 ## 1. Direction
 
 Silver-leaning-white on gunmetal. The brief asked for a silver accent that tends toward white,
-dual-mode, and a character reveal borrowed from `alfari.my.id` — but the character is Sensei
-(Blue Archive), not Spider-Man.
+dual-mode, and a character reveal borrowed from `alfari.my.id` — using a full-body anime
+character image supplied by the owner, not Spider-Man.
 
 Two references, split by job:
 
@@ -60,7 +60,7 @@ with `0.14em` tracking. No trailing periods on headings. Paragraph width capped 
 |---|---|---|
 | Section reveal (fade + 24px rise) | 500ms | IntersectionObserver, bidirectional |
 | Card lift | 250ms `cubic-bezier(.16,1,.3,1)` | hover |
-| Character reveal | 180ms opacity | hover, mask circle 115px at `--mx/--my` |
+| Character reveal | 180ms opacity | hover, mask circle 90px at `--mx/--my` |
 | Idle character blink | 7s loop (6s mobile) | in view, no hover |
 | Typewriter | 55ms/char, 28ms delete, 1.6s hold | always |
 | Sheen on name | 9s linear | always |
@@ -111,6 +111,8 @@ the CTA hides below `sm` (the language and theme switches stay reachable at ever
 ## 11. Known trade-offs
 
 - The portrait source was 339×736, upscaled 3×. Soft at full size; acceptable in the 300px card.
-- The character PNG is 1068×1100 and is used at 86% of a 300px card, so it is downscaled ~4×.
-- Idle blink uses a corner mask (105px at 74%/76%) rather than showing the full character, so
-  the face is never covered while reading.
+- The character PNG is registered to the same 547×1098 canvas as the portrait and scaled so the
+  anime head matches the photo's head width (measured, ×1.25), nudged up 14 card px to hide the
+  real hairline.
+- Idle blink uses an 84px mask at 50%/30% (the face), so the reveal lands on the face rather than
+  a corner.
