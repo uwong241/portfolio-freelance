@@ -1,18 +1,8 @@
 /**
  * Single content layer. Every visible string lives here, in both languages.
- * Add a project later by appending to `projects.items` (see type below).
  */
 
 export type Locale = 'en' | 'id';
-
-export interface ProjectItem {
-  title: string;
-  role: string;
-  summary: string;
-  result: string;
-  stack: string[];
-  href?: string;
-}
 
 export interface CertItem {
   title: string;
@@ -23,24 +13,36 @@ export interface CertItem {
   image: string;
 }
 
+export interface SkillCategory {
+  category: string;
+  tier: string;
+  focus: number; // 0..5 dots
+  skills: string[];
+}
+
 export interface Dict {
   meta: { title: string; description: string };
-  nav: {
-    about: string;
-    expertise: string;
-    certificates: string;
-    contact: string;
-    cta: string;
-  };
+  nav: { home: string; about: string; skills: string; certs: string; contact: string; cta: string };
   hero: {
-    status: string;
-    headline: string;
+    eyebrow: string;
+    title: string;
     roles: string[];
     bio: string;
     primaryCta: string;
     secondaryCta: string;
-    scroll: string;
+    findMe: string;
   };
+  badge: {
+    junior: string;
+    role: string;
+    name: string;
+    school: string;
+    foot: string;
+    hint: string;
+    backHint: string;
+    flipAria: string;
+  };
+  stats: { value: string; label: string; note: string }[];
   about: {
     label: string;
     heading: string;
@@ -50,11 +52,12 @@ export interface Dict {
     portraitCaption: string;
     facts: { k: string; v: string }[];
   };
-  expertise: {
+  skills: {
     label: string;
     heading: string;
     sub: string;
-    items: { title: string; body: string; stack: string[] }[];
+    focusLabel: string;
+    items: SkillCategory[];
   };
   certificates: {
     label: string;
@@ -67,7 +70,6 @@ export interface Dict {
     open: string;
     items: CertItem[];
   };
-  projects: { label: string; heading: string; sub: string; items: ProjectItem[] };
   contact: {
     label: string;
     heading: string;
@@ -89,39 +91,42 @@ export interface Dict {
     privacy: string;
     notConfigured: string;
   };
-  footer: { built: string; rights: string; top: string };
+  footer: { blurb: string; navTitle: string; connectTitle: string; rights: string; top: string };
 }
 
 const en: Dict = {
   meta: {
-    title: 'Ahmad Daffa — Linux, Network & Infrastructure Engineer',
+    title: 'Ahmad Daffa — Junior AI Engineer',
     description:
-      'Self-taught Linux system administrator, network engineer, AI and infrastructure engineer. Homelab-built experience across Proxmox, MikroTik, Tailscale, NFS and local LLM inference.',
+      'Junior AI engineer and vocational student in computer network engineering (TKJ). Self-taught Linux, networking, infrastructure and local AI, built in a homelab.',
   },
-  nav: {
-    about: 'about',
-    expertise: 'expertise',
-    certificates: 'certs',
-    contact: 'contact',
-    cta: 'Get in touch',
-  },
+  nav: { home: 'Home', about: 'About', skills: 'Skills', certs: 'Certificates', contact: 'Contact', cta: 'Get in touch' },
   hero: {
-    status: 'Vocational high school student · TKJ',
-    headline: 'Infrastructure that stays up, stays quiet, stays yours',
-    roles: [
-      'Linux System Administrator',
-      'Network Engineer',
-      'AI Engineer',
-      'Infrastructure Engineer',
-      'Software Development',
-    ],
-    bio: 'I build and break my own infrastructure to learn how it holds together — Linux, routing, virtualization, storage, and local AI, all running on hardware I put back to work.',
+    eyebrow: 'Welcome to',
+    title: 'My Portfolio',
+    roles: ['Junior AI Engineer', 'Linux Enthusiast', 'Network Explorer', 'Infrastructure Builder'],
+    bio: 'Vocational student in computer network engineering who learns by building. Linux, routing, virtualization and local AI — all running on hardware I put back to work.',
     primaryCta: 'See the certificates',
-    secondaryCta: 'Start a conversation',
-    scroll: 'scroll',
+    secondaryCta: 'Contact me',
+    findMe: 'Find me',
   },
+  badge: {
+    junior: 'JUNIOR',
+    role: 'AI ENGINEER',
+    name: 'AHMAD DAFFA',
+    school: 'COMPUTER NETWORK ENGINEERING',
+    foot: 'PORTFOLIO 2026',
+    hint: 'drag to swing · click to flip',
+    backHint: 'click to flip back',
+    flipAria: 'Flip the badge card',
+  },
+  stats: [
+    { value: '3', label: 'Certificates', note: 'verified on Dicoding' },
+    { value: '6', label: 'Capability areas', note: 'Linux · network · infra · AI' },
+    { value: '8', label: 'VLANs', note: 'segmented homelab' },
+  ],
   about: {
-    label: 'About',
+    label: 'About me',
     heading: 'Self-taught since the 9th grade',
     paragraphs: [
       'I got into IT in the first year of junior high and never really left. Everything I know about operating systems, networking, AI, software and infrastructure I taught myself — mostly by breaking a homelab and then having to fix it.',
@@ -138,35 +143,100 @@ const en: Dict = {
       { k: 'Focus', v: 'Linux · network · infra · AI' },
     ],
   },
-  expertise: {
-    label: 'Expertise',
-    heading: 'Five disciplines, one lab',
-    sub: 'Every claim below is something running on real hardware at home — not a course certificate.',
+  skills: {
+    label: 'Skills',
+    heading: 'Skills & Capabilities',
+    sub: 'Six areas I actually run at home — the tier says where I honestly stand, the dots say where my attention is going right now.',
+    focusLabel: 'focus now',
     items: [
       {
-        title: 'Linux & systems',
-        body: 'Daily driver and server admin across Arch, Debian, NixOS and Fedora. Headless administration over SSH, systemd units, storage layout, and recovering a box that will not boot.',
-        stack: ['Arch', 'Debian', 'NixOS', 'systemd', 'SSH', 'Bash'],
+        category: 'Linux & System Administration',
+        tier: 'Daily driver',
+        focus: 4,
+        skills: [
+          'Arch Linux',
+          'Debian',
+          'Gentoo',
+          'Fedora',
+          'NixOS',
+          'Linux CLI',
+          'systemd',
+          'SSH',
+          'Package Management',
+          'Filesystem Management',
+          'Kernel Troubleshooting',
+          'Server Administration',
+        ],
       },
       {
-        title: 'Networking & routing',
-        body: 'Subnetting, NAT, DHCP and firewall chains on MikroTik RouterOS and CHR. Segmented VLANs, routing between virtual bridges and the physical gateway, and WireGuard overlays for remote access.',
-        stack: ['MikroTik', 'CHR', 'TCP/IP', 'VLAN', 'NAT', 'Tailscale', 'WireGuard'],
+        category: 'Virtualization & Infrastructure',
+        tier: 'Hands-on',
+        focus: 5,
+        skills: [
+          'Proxmox VE',
+          'KVM',
+          'LXC',
+          'Virtual Machines',
+          'Containers',
+          'Proxmox Clustering',
+          'Corosync',
+          'Homelab Infrastructure',
+          'Self-hosted Services',
+          'Network Storage',
+        ],
       },
       {
-        title: 'Virtualization & storage',
-        body: 'Multi-node Proxmox VE with KVM and LXC guests, Corosync quorum, and NFS storage served from OpenMediaVault with automount so a dead share never hangs a boot.',
-        stack: ['Proxmox VE', 'KVM', 'LXC', 'Corosync', 'NFS', 'OpenMediaVault'],
+        category: 'Networking',
+        tier: 'Working knowledge',
+        focus: 4,
+        skills: [
+          'TCP/IP',
+          'IPv4 Subnetting',
+          'Routing',
+          'DHCP',
+          'NAT',
+          'Static IP',
+          'Network Troubleshooting',
+          'NFS',
+          'MikroTik RouterOS',
+          'MikroTik CHR',
+          'Tailscale',
+          'Subnet Routing',
+          'WireGuard',
+        ],
       },
       {
-        title: 'Local AI infrastructure',
-        body: 'Running GGUF models through llama.cpp on hardware with no GPU. Quantization choices, context-window memory cost, and thread affinity tuned until token generation stops stalling.',
-        stack: ['llama.cpp', 'GGUF', 'Local LLM', 'AI agents', 'TTS'],
+        category: 'Development',
+        tier: 'Growing',
+        focus: 3,
+        skills: ['Python', 'Bash Scripting', 'Git', 'Linux Dev Environments'],
       },
       {
-        title: 'Software & automation',
-        body: 'The glue: Python and Bash for provisioning, parsing and monitoring, Git for everything, and small web tools when a service needs a face.',
-        stack: ['Python', 'Bash', 'Git', 'TypeScript', 'React'],
+        category: 'Cybersecurity',
+        tier: 'Exploring',
+        focus: 2,
+        skills: [
+          'Linux Security Fundamentals',
+          'Network Security',
+          'Penetration Testing Basics',
+          'Attack Surface Awareness',
+          'Infrastructure Security',
+          'Defensive Security',
+        ],
+      },
+      {
+        category: 'Local AI Infrastructure',
+        tier: 'Building',
+        focus: 5,
+        skills: [
+          'llama.cpp',
+          'GGUF Models',
+          'Local LLM Inference',
+          'Local AI Agents',
+          'TTS Experimentation',
+          'AI Infrastructure',
+          'Resource Optimization',
+        ],
       },
     ],
   },
@@ -206,16 +276,10 @@ const en: Dict = {
       },
     ],
   },
-  projects: {
-    label: 'Work',
-    heading: 'Selected work',
-    sub: 'Case studies are added here as projects ship.',
-    items: [],
-  },
   contact: {
     label: 'Contact',
-    heading: "Let's talk infrastructure",
-    sub: 'A broken network, a box that will not boot, or a service that needs to live somewhere — send it over.',
+    heading: "Let's build something",
+    sub: 'A broken network, a box that will not boot, an AI experiment, or a collaboration — send it over.',
     name: 'Your name',
     namePh: 'Jane Doe',
     email: 'Email',
@@ -233,39 +297,48 @@ const en: Dict = {
     privacy: 'Sent via Web3Forms — nothing is stored on this site.',
     notConfigured: 'Form is not configured yet: VITE_WEB3FORMS_KEY is missing from the build.',
   },
-  footer: { built: 'Built with React, Vite and Tailwind', rights: 'All rights reserved', top: 'Back to top' },
+  footer: {
+    blurb: 'Junior AI engineer in the making — Linux, networking and infrastructure, built by hand.',
+    navTitle: 'Navigation',
+    connectTitle: 'Connect',
+    rights: 'All rights reserved',
+    top: 'Back to top',
+  },
 };
 
 const id: Dict = {
   meta: {
-    title: 'Ahmad Daffa — Linux, Jaringan & Infrastruktur',
+    title: 'Ahmad Daffa — Junior AI Engineer',
     description:
-      'Linux system administrator, network engineer, AI engineer, dan infrastructure engineer otodidak. Pengalaman nyata dari homelab: Proxmox, MikroTik, Tailscale, NFS, dan inferensi LLM lokal.',
+      'Junior AI engineer dan siswa SMK Teknik Jaringan Komputer. Linux, jaringan, infrastruktur, dan AI lokal — dipelajari otodidak lewat homelab.',
   },
-  nav: {
-    about: 'tentang',
-    expertise: 'keahlian',
-    certificates: 'sertifikat',
-    contact: 'kontak',
-    cta: 'Hubungi saya',
-  },
+  nav: { home: 'Beranda', about: 'Tentang', skills: 'Keahlian', certs: 'Sertifikat', contact: 'Kontak', cta: 'Hubungi saya' },
   hero: {
-    status: 'Siswa SMK · TKJ',
-    headline: 'Infrastruktur yang tetap hidup, tetap tenang, tetap milikmu',
-    roles: [
-      'Linux System Administrator',
-      'Network Engineer',
-      'AI Engineer',
-      'Infrastructure Engineer',
-      'Software Development',
-    ],
-    bio: 'Saya membangun dan sengaja merusak infrastruktur sendiri untuk paham cara kerjanya — Linux, routing, virtualisasi, storage, dan AI lokal, semuanya jalan di perangkat yang saya hidupkan lagi.',
+    eyebrow: 'Selamat datang di',
+    title: 'Portofolio Saya',
+    roles: ['Junior AI Engineer', 'Penggemar Linux', 'Penjelajah Jaringan', 'Pembangun Infrastruktur'],
+    bio: 'Siswa SMK Teknik Jaringan Komputer yang belajar dengan cara membangun. Linux, routing, virtualisasi, dan AI lokal — semuanya jalan di perangkat yang saya hidupkan lagi.',
     primaryCta: 'Lihat sertifikat',
-    secondaryCta: 'Mulai diskusi',
-    scroll: 'gulir',
+    secondaryCta: 'Hubungi saya',
+    findMe: 'Temukan saya',
   },
+  badge: {
+    junior: 'JUNIOR',
+    role: 'AI ENGINEER',
+    name: 'AHMAD DAFFA',
+    school: 'TEKNIK JARINGAN KOMPUTER',
+    foot: 'PORTOFOLIO 2026',
+    hint: 'tarik untuk mengayun · klik untuk membalik',
+    backHint: 'klik untuk membalik kembali',
+    flipAria: 'Balik kartu badge',
+  },
+  stats: [
+    { value: '3', label: 'Sertifikat', note: 'terverifikasi di Dicoding' },
+    { value: '6', label: 'Bidang keahlian', note: 'Linux · jaringan · infra · AI' },
+    { value: '8', label: 'VLAN', note: 'homelab tersegmentasi' },
+  ],
   about: {
-    label: 'Tentang',
+    label: 'Tentang saya',
     heading: 'Otodidak sejak kelas 9 SMP',
     paragraphs: [
       'Saya mulai tertarik pada IT sejak awal kelas 9 SMP dan tidak pernah benar-benar berhenti. Semua yang saya tahu soal sistem operasi, networking, AI, software, dan infrastruktur saya pelajari sendiri — kebanyakan karena merusak homelab lalu harus memperbaikinya.',
@@ -282,35 +355,100 @@ const id: Dict = {
       { k: 'Fokus', v: 'Linux · jaringan · infra · AI' },
     ],
   },
-  expertise: {
+  skills: {
     label: 'Keahlian',
-    heading: 'Lima disiplin, satu lab',
-    sub: 'Semua yang tertulis di bawah ini berjalan di perangkat nyata di rumah — bukan sekadar sertifikat kursus.',
+    heading: 'Skills & Capabilities',
+    sub: 'Enam bidang yang benar-benar saya jalankan di rumah — tingkatnya jujur, titik-titiknya menunjukkan ke mana perhatian saya sekarang.',
+    focusLabel: 'fokus sekarang',
     items: [
       {
-        title: 'Linux & sistem',
-        body: 'Sehari-hari sekaligus admin server di Arch, Debian, NixOS, dan Fedora. Administrasi headless lewat SSH, unit systemd, tata letak storage, dan menyelamatkan mesin yang gagal boot.',
-        stack: ['Arch', 'Debian', 'NixOS', 'systemd', 'SSH', 'Bash'],
+        category: 'Linux & Administrasi Sistem',
+        tier: 'Pemakaian harian',
+        focus: 4,
+        skills: [
+          'Arch Linux',
+          'Debian',
+          'Gentoo',
+          'Fedora',
+          'NixOS',
+          'Linux CLI',
+          'systemd',
+          'SSH',
+          'Manajemen Paket',
+          'Manajemen Filesystem',
+          'Troubleshooting Kernel',
+          'Administrasi Server',
+        ],
       },
       {
-        title: 'Jaringan & routing',
-        body: 'Subnetting, NAT, DHCP, dan firewall chain di MikroTik RouterOS dan CHR. VLAN tersegmentasi, routing antara bridge virtual dan gateway fisik, serta overlay WireGuard untuk akses jarak jauh.',
-        stack: ['MikroTik', 'CHR', 'TCP/IP', 'VLAN', 'NAT', 'Tailscale', 'WireGuard'],
+        category: 'Virtualisasi & Infrastruktur',
+        tier: 'Praktik langsung',
+        focus: 5,
+        skills: [
+          'Proxmox VE',
+          'KVM',
+          'LXC',
+          'Virtual Machine',
+          'Container',
+          'Proxmox Clustering',
+          'Corosync',
+          'Infrastruktur Homelab',
+          'Layanan Self-hosted',
+          'Network Storage',
+        ],
       },
       {
-        title: 'Virtualisasi & storage',
-        body: 'Proxmox VE multi-node dengan guest KVM dan LXC, kuorum Corosync, serta NFS dari OpenMediaVault dengan automount supaya share yang mati tidak menggantung proses boot.',
-        stack: ['Proxmox VE', 'KVM', 'LXC', 'Corosync', 'NFS', 'OpenMediaVault'],
+        category: 'Jaringan',
+        tier: 'Pemahaman kerja',
+        focus: 4,
+        skills: [
+          'TCP/IP',
+          'Subnetting IPv4',
+          'Routing',
+          'DHCP',
+          'NAT',
+          'Static IP',
+          'Troubleshooting Jaringan',
+          'NFS',
+          'MikroTik RouterOS',
+          'MikroTik CHR',
+          'Tailscale',
+          'Subnet Routing',
+          'WireGuard',
+        ],
       },
       {
-        title: 'Infrastruktur AI lokal',
-        body: 'Menjalankan model GGUF lewat llama.cpp di perangkat tanpa GPU. Memilih kuantisasi, menghitung biaya memori context window, dan menyetel thread affinity sampai generasi token berhenti tersendat.',
-        stack: ['llama.cpp', 'GGUF', 'LLM lokal', 'AI agent', 'TTS'],
+        category: 'Pengembangan',
+        tier: 'Berkembang',
+        focus: 3,
+        skills: ['Python', 'Bash Scripting', 'Git', 'Linux Dev Environments'],
       },
       {
-        title: 'Software & otomasi',
-        body: 'Perekatnya: Python dan Bash untuk provisioning, parsing, dan monitoring, Git untuk semuanya, plus tool web kecil saat sebuah layanan butuh antarmuka.',
-        stack: ['Python', 'Bash', 'Git', 'TypeScript', 'React'],
+        category: 'Keamanan Siber',
+        tier: 'Menjelajah',
+        focus: 2,
+        skills: [
+          'Dasar Keamanan Linux',
+          'Keamanan Jaringan',
+          'Dasar Penetration Testing',
+          'Kesadaran Attack Surface',
+          'Keamanan Infrastruktur',
+          'Defensive Security',
+        ],
+      },
+      {
+        category: 'Infrastruktur AI Lokal',
+        tier: 'Sedang dibangun',
+        focus: 5,
+        skills: [
+          'llama.cpp',
+          'Model GGUF',
+          'Inferensi LLM Lokal',
+          'AI Agent Lokal',
+          'Eksperimen TTS',
+          'Infrastruktur AI',
+          'Optimasi Resource',
+        ],
       },
     ],
   },
@@ -350,16 +488,10 @@ const id: Dict = {
       },
     ],
   },
-  projects: {
-    label: 'Karya',
-    heading: 'Karya terpilih',
-    sub: 'Studi kasus ditambahkan ke sini begitu proyek selesai.',
-    items: [],
-  },
   contact: {
     label: 'Kontak',
-    heading: 'Mari bicara soal infrastruktur',
-    sub: 'Jaringan bermasalah, mesin yang gagal boot, atau layanan yang butuh tempat tinggal — kirim saja.',
+    heading: 'Mari membangun sesuatu',
+    sub: 'Jaringan bermasalah, mesin yang gagal boot, eksperimen AI, atau ajakan kolaborasi — kirim saja.',
     name: 'Nama',
     namePh: 'Nama kamu',
     email: 'Email',
@@ -377,7 +509,13 @@ const id: Dict = {
     privacy: 'Dikirim lewat Web3Forms — tidak ada data yang disimpan di situs ini.',
     notConfigured: 'Form belum dikonfigurasi: VITE_WEB3FORMS_KEY belum ada di build ini.',
   },
-  footer: { built: 'Dibangun dengan React, Vite, dan Tailwind', rights: 'Hak cipta dilindungi', top: 'Kembali ke atas' },
+  footer: {
+    blurb: 'Junior AI engineer yang sedang bertumbuh — Linux, jaringan, dan infrastruktur, dibangun dengan tangan.',
+    navTitle: 'Navigasi',
+    connectTitle: 'Terhubung',
+    rights: 'Hak cipta dilindungi',
+    top: 'Kembali ke atas',
+  },
 };
 
 export const dictionaries: Record<Locale, Dict> = { en, id };

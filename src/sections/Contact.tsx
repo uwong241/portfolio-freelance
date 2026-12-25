@@ -54,10 +54,10 @@ export function Contact() {
   };
 
   const field =
-    'w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-accent/70 focus:outline-none';
+    'w-full rounded-xl border border-line bg-surface-2 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-accent/70 focus:outline-none';
 
   return (
-    <section id="contact" className="scroll-mt-20 border-t border-line bg-surface/40 py-24">
+    <section id="contact" className="relative scroll-mt-24 py-24">
       <div className="container-x">
         <Reveal>
           <div className="mx-auto max-w-xl text-center">
@@ -72,7 +72,7 @@ export function Contact() {
         <Reveal delay={100}>
           <div className="mx-auto mt-10 max-w-xl">
             {state === 'sent' ? (
-              <div className="card p-8 text-center">
+              <div className="glass p-8 text-center">
                 <div className="mx-auto grid h-12 w-12 place-items-center rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-500">
                   ✓
                 </div>
@@ -81,13 +81,13 @@ export function Contact() {
                 <button
                   type="button"
                   onClick={() => setState('idle')}
-                  className="mt-6 rounded-lg border border-line px-4 py-2 font-mono text-xs text-muted transition-colors hover:text-ink"
+                  className="glass-soft mt-6 px-4 py-2 font-mono text-xs text-muted transition-colors hover:text-ink"
                 >
                   {c.again}
                 </button>
               </div>
             ) : (
-              <form onSubmit={submit} className="card space-y-5 p-6 sm:p-8" noValidate>
+              <form onSubmit={submit} className="glass space-y-5 p-6 sm:p-8" noValidate>
                 {error && (
                   <p
                     role="alert"
@@ -137,7 +137,7 @@ export function Contact() {
                 <button
                   type="submit"
                   disabled={state === 'sending'}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-accent-ink transition-opacity hover:opacity-90 disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-accent-ink transition-opacity hover:opacity-90 disabled:opacity-60"
                 >
                   {state === 'sending' ? (
                     <>

@@ -33,7 +33,7 @@ export function Certificates() {
   const active = openIdx === null ? null : c.items[openIdx];
 
   return (
-    <section id="certificates" className="scroll-mt-20 border-t border-line py-24">
+    <section id="certificates" className="relative scroll-mt-24 py-24">
       <div className="container-x">
         <Reveal>
           <span className="mono-label">{c.label}</span>
@@ -46,7 +46,7 @@ export function Certificates() {
         <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
           {c.items.map((cert, i) => (
             <Reveal key={cert.code} delay={i * 80}>
-              <article className="card card-lift flex h-full flex-col overflow-hidden">
+              <article className="glass card-lift flex h-full flex-col overflow-hidden">
                 <button
                   type="button"
                   onClick={() => setOpenIdx(i)}
@@ -107,10 +107,7 @@ export function Certificates() {
           className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
           onClick={close}
         >
-          <div
-            className="relative w-full max-w-4xl"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="relative w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
             <img
               src={active.image}
               alt={active.title}
